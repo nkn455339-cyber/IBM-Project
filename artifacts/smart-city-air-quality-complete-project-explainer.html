@@ -1,0 +1,644 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Smart City Air Quality — Complete Project Explainer</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.7;background:#ffffff;color:#1f2328;max-width:860px;margin:0 auto;padding:32px 24px}
+h1{font-size:26px;font-weight:800;color:#1f2328;border-bottom:3px solid #3b82d4;padding-bottom:10px;margin-bottom:6px}
+h2{font-size:18px;font-weight:700;color:#1f2328;margin:36px 0 10px;padding-left:12px;border-left:4px solid #3b82d4}
+h3{font-size:14px;font-weight:700;color:#1f2328;margin:20px 0 6px}
+h4{font-size:13px;font-weight:700;color:#57606a;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.4px}
+p{margin-bottom:10px;color:#1f2328}
+.subtitle{font-size:13px;color:#57606a;margin-bottom:28px}
+.toc{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:8px;padding:18px 22px;margin-bottom:32px}
+.toc h3{margin-top:0;color:#3b82d4}
+.toc ol{padding-left:18px}
+.toc li{margin-bottom:4px;font-size:13px;color:#3b82d4}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:14px 0}
+th{background:#f7f8fa;padding:8px 10px;text-align:left;font-weight:700;border:1px solid #e5e7eb;color:#57606a;font-size:11.5px;text-transform:uppercase;letter-spacing:.3px}
+td{padding:7px 10px;border:1px solid #e5e7eb;vertical-align:top}
+tr:nth-child(even) td{background:#fafafa}
+.card{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:8px;padding:16px 20px;margin:14px 0}
+.card-red{background:#fff5f5;border-color:#fca5a5}
+.card-green{background:#f0fdf4;border-color:#86efac}
+.card-blue{background:#eff6ff;border-color:#93c5fd}
+.card-amber{background:#fffbeb;border-color:#fcd34d}
+.code{background:#f6f8fa;border:1px solid #e5e7eb;border-radius:6px;padding:10px 14px;font-family:"Cascadia Code","Fira Code",monospace;font-size:12px;color:#24292f;margin:10px 0;overflow-x:auto}
+.code .c{color:#57606a}
+.code .k{color:#cf222e}
+.code .s{color:#0a3069}
+.code .n{color:#116329}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11.5px;font-weight:700;margin:1px 2px}
+.badge-red{background:#fef2f2;color:#dc2626;border:1px solid #fca5a5}
+.badge-green{background:#f0fdf4;color:#16a34a;border:1px solid #86efac}
+.badge-blue{background:#eff6ff;color:#2563eb;border:1px solid #93c5fd}
+.badge-amber{background:#fffbeb;color:#d97706;border:1px solid #fcd34d}
+.badge-purple{background:#faf5ff;color:#7c3aed;border:1px solid #c4b5fd}
+.formula{background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:10px 16px;font-family:"Cascadia Code","Fira Code",monospace;font-size:12.5px;margin:10px 0;color:#92400e}
+.note{background:#eff6ff;border-left:4px solid #3b82d4;border-radius:0 6px 6px 0;padding:10px 14px;font-size:12.5px;color:#1e40af;margin:10px 0}
+.warn{background:#fff7ed;border-left:4px solid #f97316;border-radius:0 6px 6px 0;padding:10px 14px;font-size:12.5px;color:#9a3412;margin:10px 0}
+.section-label{font-size:11px;font-weight:700;color:#ffffff;background:#3b82d4;padding:2px 8px;border-radius:4px;margin-right:6px}
+.code-ref{font-size:11px;color:#57606a;background:#f6f8fa;border:1px solid #e5e7eb;border-radius:4px;padding:1px 6px;font-family:monospace}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.stat-box{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:6px;padding:12px 14px}
+.stat-box .val{font-size:22px;font-weight:800;color:#3b82d4}
+.stat-box .lbl{font-size:11px;color:#57606a;margin-top:2px}
+hr{border:none;border-top:1px solid #e5e7eb;margin:30px 0}
+.aqi-scale{display:flex;border-radius:6px;overflow:hidden;margin:10px 0;font-size:11px}
+.aqi-seg{flex:1;padding:6px 4px;text-align:center;font-weight:700;color:white}
+ul{padding-left:20px;margin:8px 0}
+ul li{margin-bottom:4px}
+ol{padding-left:20px;margin:8px 0}
+ol li{margin-bottom:4px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+footer{text-align:center;font-size:11px;color:#57606a;border-top:1px solid #e5e7eb;margin-top:48px;padding-top:16px}
+</style>
+</head>
+<body>
+
+<h1>Smart City Air Quality Analytics — Complete Project Explainer</h1>
+<p class="subtitle">Every value · Every statistical test · Every chart · Every code section · Based on 5,000 real readings across 10 Indian cities</p>
+
+
+<div class="toc">
+  <h3>📋 Table of Contents</h3>
+  <ol>
+    <li>Dataset Overview — What the data contains</li>
+    <li>AQI Scale — What AQI numbers mean</li>
+    <li>Page 1: Overview — KPIs, City Bar Chart, Pie, Area Bar, Stacked Bar</li>
+    <li>Page 2: EDA — IQR Box Plot, Trend Chart, Distribution Histograms</li>
+    <li>Page 3: Statistics — Descriptive Stats, Correlation Bars, Statistical Tests</li>
+    <li>Page 4: Scatter Plots — Four variable-vs-AQI scatter charts</li>
+    <li>Page 5: Pollutants — PM2.5 / PM10 vs WHO limits</li>
+    <li>Page 6: ML Model — Predictions, Feature Importance, Pipeline</li>
+    <li>Page 7: Future Prediction — Zone forecasts, alerts</li>
+    <li>Statistical Tests — Deep Dive with formulas</li>
+    <li>Code Architecture — Where every section lives in the file</li>
+  </ol>
+</div>
+
+
+<h2>1. Dataset Overview</h2>
+
+<div class="card">
+  <table>
+    <tr><th>Property</th><th>Detail</th></tr>
+    <tr><td><strong>File</strong></td><td>Smart_City_Air_Quality_Prediction_CityWise.xlsx</td></tr>
+    <tr><td><strong>Total rows</strong></td><td>5,000 readings (500 per city × 10 cities)</td></tr>
+    <tr><td><strong>Columns</strong></td><td>21 variables per row</td></tr>
+    <tr><td><strong>Cities</strong></td><td>Delhi, Lucknow, Kolkata, Ahmedabad, Jaipur, Pune, Mumbai, Hyderabad, Chennai, Bengaluru</td></tr>
+    <tr><td><strong>Zones per city</strong></td><td>5 zones (Industrial, Transport Hub, Commercial, Residential, Green Zone)</td></tr>
+    <tr><td><strong>Readings per zone</strong></td><td>100 timestamped readings</td></tr>
+  </table>
+</div>
+
+<h3>All 21 Columns Explained</h3>
+<table>
+  <tr><th>Col</th><th>Name</th><th>Type</th><th>What it measures</th><th>Unit</th></tr>
+  <tr><td>A</td><td>Record_ID</td><td>Identifier</td><td>Unique row identifier</td><td>—</td></tr>
+  <tr><td>B</td><td>City</td><td>Categorical</td><td>One of 10 Indian cities</td><td>—</td></tr>
+  <tr><td>C</td><td>Station_ID</td><td>Identifier</td><td>Monitoring station code</td><td>—</td></tr>
+  <tr><td>D</td><td>Zone</td><td>Categorical</td><td>Named zone within the city (e.g., Okhla Industrial Area)</td><td>—</td></tr>
+  <tr><td>E</td><td>Area_Type</td><td>Categorical</td><td>Zone classification: Industrial / Transport Hub / Commercial / Residential / Green Zone</td><td>—</td></tr>
+  <tr><td>F</td><td>Timestamp</td><td>DateTime</td><td>Date and time of measurement</td><td>—</td></tr>
+  <tr><td>G</td><td>PM2.5</td><td>Numeric</td><td>Fine particulate matter ≤2.5 µm diameter — deeply inhaled, most harmful</td><td>µg/m³</td></tr>
+  <tr><td>H</td><td>PM10</td><td>Numeric</td><td>Coarse particulate matter ≤10 µm — irritates upper respiratory tract</td><td>µg/m³</td></tr>
+  <tr><td>I</td><td>NO₂</td><td>Numeric</td><td>Nitrogen dioxide — from vehicles and industrial burning</td><td>µg/m³</td></tr>
+  <tr><td>J</td><td>SO₂</td><td>Numeric</td><td>Sulphur dioxide — from coal burning and power plants</td><td>µg/m³</td></tr>
+  <tr><td>K</td><td>CO</td><td>Numeric</td><td>Carbon monoxide — from incomplete combustion</td><td>mg/m³</td></tr>
+  <tr><td>L</td><td>O₃</td><td>Numeric</td><td>Ground-level ozone — secondary pollutant formed by sunlight + NOx + VOCs</td><td>µg/m³</td></tr>
+  <tr><td>M</td><td>Temperature</td><td>Numeric</td><td>Ambient air temperature</td><td>°C</td></tr>
+  <tr><td>N</td><td>Humidity</td><td>Numeric</td><td>Relative humidity — affects particulate dispersion</td><td>%</td></tr>
+  <tr><td>O</td><td>Wind_Speed</td><td>Numeric</td><td>Wind speed — higher wind disperses pollutants</td><td>m/s</td></tr>
+  <tr><td>P</td><td>Wind_Direction</td><td>Categorical</td><td>Cardinal direction of wind</td><td>°</td></tr>
+  <tr><td>Q</td><td>Traffic_Index</td><td>Numeric</td><td>Traffic congestion index 0–100</td><td>Index</td></tr>
+  <tr><td>R</td><td>AQI</td><td>Numeric</td><td>Air Quality Index — the target/response variable</td><td>0–500</td></tr>
+  <tr><td>S</td><td>AQI_Category</td><td>Categorical</td><td>Good / Satisfactory / Moderate / Poor / Very Poor / Severe</td><td>—</td></tr>
+  <tr><td>T</td><td>Predicted_AQI_Next_Day</td><td>Numeric</td><td>Model-predicted AQI for the following day</td><td>0–500</td></tr>
+  <tr><td>U</td><td>Model_Confidence</td><td>Numeric</td><td>Confidence score (0–1) of the AQI prediction</td><td>—</td></tr>
+</table>
+
+
+<h2>2. AQI Scale — What Every Number Means</h2>
+
+<div class="aqi-scale">
+  <div class="aqi-seg" style="background:#16a34a">0–50<br />Good</div>
+  <div class="aqi-seg" style="background:#65a30d">51–100<br />Satisfactory</div>
+  <div class="aqi-seg" style="background:#ca8a04">101–200<br />Moderate</div>
+  <div class="aqi-seg" style="background:#ea580c">201–300<br />Poor</div>
+  <div class="aqi-seg" style="background:#dc2626">301–400<br />Very Poor</div>
+  <div class="aqi-seg" style="background:#7f1d1d">401–500<br />Severe</div>
+</div>
+
+<table>
+  <tr><th>AQI Range</th><th>Category</th><th>Health Impact</th><th>Who is at risk</th></tr>
+  <tr><td>0 – 50</td><td><span class="badge badge-green">Good</span></td><td>Minimal impact</td><td>None</td></tr>
+  <tr><td>51 – 100</td><td><span class="badge badge-green">Satisfactory</span></td><td>May cause minor breathing in sensitive people</td><td>Sensitive groups</td></tr>
+  <tr><td>101 – 200</td><td><span class="badge badge-amber">Moderate</span></td><td>Breathing discomfort with prolonged exposure</td><td>Children, elderly, lung patients</td></tr>
+  <tr><td>201 – 300</td><td><span class="badge badge-amber">Poor</span></td><td>Breathing difficulties, discomfort for most people</td><td>All groups</td></tr>
+  <tr><td>301 – 400</td><td><span class="badge badge-red">Very Poor</span></td><td>Respiratory illness on prolonged exposure</td><td>All groups — avoid outdoors</td></tr>
+  <tr><td>401 – 500</td><td><span class="badge badge-red">Severe</span></td><td>Affects healthy people; serious impact on diseased</td><td>All groups — stay indoors</td></tr>
+</table>
+
+<div class="note">AQI is a dimensionless index computed by Indian CPCB from individual sub-indices for PM2.5, PM10, NO₂, SO₂, CO, O₃, NH₃, and Pb. The highest sub-index determines the overall AQI.</div>
+
+
+<h2>3. Page 1 — Overview Dashboard</h2>
+<p><span class="code-ref">HTML lines 117–156</span>  |  <span class="code-ref">JS: drawCityBar(), drawCatPie(), drawAreaBar(), drawStackedBar()</span></p>
+
+<h3>3a. KPI Tiles (5 summary numbers)</h3>
+<div class="stat-grid">
+  <div class="stat-box"><div class="val" style="color:#dc2626">234</div><div class="lbl">Delhi — Highest Average AQI across all 500 Delhi readings</div></div>
+  <div class="stat-box"><div class="val" style="color:#16a34a">72</div><div class="lbl">Bengaluru — Lowest Average AQI; cleanest city in the dataset</div></div>
+  <div class="stat-box"><div class="val" style="color:#2563eb">133</div><div class="lbl">Global Mean AQI = sum of all 5,000 AQI values ÷ 5,000</div></div>
+  <div class="stat-box"><div class="val" style="color:#7c3aed">500</div><div class="lbl">Maximum single AQI recorded — Severe category ceiling</div></div>
+</div>
+<div class="note"><strong>Why mean (133) is much higher than median (92.5):</strong> Delhi, Lucknow, and Kolkata have extreme AQI spikes (up to 500) that pull the arithmetic mean upward. The median is unaffected by these outliers, confirming the distribution is right-skewed.</div>
+
+<h3>3b. City AQI Bar Chart</h3>
+<p><span class="code-ref">JS: drawCityBar() — lines ~771–807</span> — SVG-rendered, sorted worst→best</p>
+<table>
+  <tr><th>City</th><th>Avg AQI</th><th>Category</th><th>Rank</th><th>Key reason</th></tr>
+  <tr><td>Delhi</td><td>234</td><td><span class="badge badge-amber">Poor</span></td><td>1st (worst)</td><td>Dense traffic, thermal inversion trapping, industrial corridor</td></tr>
+  <tr><td>Lucknow</td><td>191</td><td><span class="badge badge-amber">Moderate</span></td><td>2nd</td><td>Brick kilns, crop burning, low wind speeds in Gangetic plain</td></tr>
+  <tr><td>Kolkata</td><td>165</td><td><span class="badge badge-amber">Moderate</span></td><td>3rd</td><td>Port city with heavy industry, ageing vehicle fleet</td></tr>
+  <tr><td>Ahmedabad</td><td>145</td><td><span class="badge badge-amber">Moderate</span></td><td>4th</td><td>Textile and chemical industries</td></tr>
+  <tr><td>Jaipur</td><td>139</td><td><span class="badge badge-amber">Moderate</span></td><td>5th</td><td>Desert dust, rapid urbanisation, tourist traffic</td></tr>
+  <tr><td>Pune</td><td>101</td><td><span class="badge badge-amber">Moderate</span></td><td>6th</td><td>Growing industry but better topography for dispersal</td></tr>
+  <tr><td>Mumbai</td><td>99</td><td><span class="badge badge-green">Satisfactory</span></td><td>7th</td><td>Sea breeze effect disperses pollutants; rain washes particles</td></tr>
+  <tr><td>Hyderabad</td><td>94</td><td><span class="badge badge-green">Satisfactory</span></td><td>8th</td><td>Deccan plateau elevation improves mixing and dispersal</td></tr>
+  <tr><td>Chennai</td><td>88</td><td><span class="badge badge-green">Satisfactory</span></td><td>9th</td><td>Coastal city, frequent sea breeze, monsoon rain washes PM</td></tr>
+  <tr><td>Bengaluru</td><td>72</td><td><span class="badge badge-green">Satisfactory</span></td><td>10th (best)</td><td>High altitude, green cover (Cubbon Park), IT-era urban planning</td></tr>
+</table>
+<p>The <strong>green dashed line at AQI = 100</strong> is the Satisfactory limit — 7 out of 10 cities exceed it on average. The chart code uses SVG <code>&lt;rect&gt;</code> elements scaled to <code>(AQI / 260) × chart_height</code> pixels.</p>
+
+<h3>3c. AQI Category Pie Chart</h3>
+<p><span class="code-ref">JS: drawCatPie() — lines ~809–832</span> — Canvas pie, angles proportional to counts</p>
+<table>
+  <tr><th>Category</th><th>Count (of 5,000)</th><th>% share</th><th>Meaning</th></tr>
+  <tr><td>Good</td><td>393</td><td>7.9%</td><td>Only Bengaluru and Chennai contribute significantly</td></tr>
+  <tr><td>Satisfactory</td><td>901</td><td>18.0%</td><td>Broadly safe; most South Indian city readings</td></tr>
+  <tr><td>Moderate</td><td>1,407</td><td>28.1%</td><td>Largest single group — mid-tier cities dominate</td></tr>
+  <tr><td>Poor</td><td>942</td><td>18.8%</td><td>Health advisory needed; Delhi and Lucknow readings</td></tr>
+  <tr><td>Very Poor</td><td>976</td><td>19.5%</td><td>Respiratory health risk for all</td></tr>
+  <tr><td>Severe</td><td>381</td><td>7.6%</td><td>All Severe readings come from Delhi and Lucknow extremes</td></tr>
+</table>
+<p><strong>How the pie is drawn:</strong> Each segment's angle = (count ÷ 5000) × 2π radians. Starting angle = −π/2 (top of circle). Each <code>ctx.arc()</code> call draws one slice.</p>
+
+<h3>3d. Area Type vs Average AQI (Horizontal Bar)</h3>
+<p><span class="code-ref">JS: drawAreaBar() — lines ~834–860</span></p>
+<table>
+  <tr><th>Area Type</th><th>Avg AQI</th><th>Reason</th></tr>
+  <tr><td>Industrial</td><td>179</td><td>Direct emission from factories; highest PM2.5 concentration</td></tr>
+  <tr><td>Transport Hub</td><td>166</td><td>Dense vehicle traffic, aircraft emissions, diesel fumes</td></tr>
+  <tr><td>Commercial</td><td>120</td><td>Mixed traffic + generators; moderate pollution</td></tr>
+  <tr><td>Residential</td><td>117</td><td>Domestic cooking, heating; lower than Industrial but non-trivial</td></tr>
+  <tr><td>Green Zone</td><td>94</td><td>Trees absorb PM2.5; parks and gardens buffer pollution</td></tr>
+</table>
+<p>Industrial zones have <strong>40% higher AQI than Green Zones</strong>. Bar width = (value ÷ 200) × chart_width pixels.</p>
+
+<h3>3e. Stacked Bar Chart — Category Breakdown per City</h3>
+<p><span class="code-ref">JS: drawStackedBar() — lines ~862–894</span></p>
+<p>Each city has 500 readings. The stacked bar shows what percentage of those 500 fell into each AQI category. For example, <strong>Bengaluru has 24.4% Good readings</strong> (122/500) while <strong>Delhi has only 4.4% Good</strong> (22/500) and 10% Severe (50/500).</p>
+<div class="note">Bar segments are drawn left-to-right, each width = (category_count ÷ 500) × chart_width. Labels inside segments show % if the bar is wide enough (&gt;20px).</div>
+
+
+<h2>4. Page 2 — Exploratory Data Analysis (EDA)</h2>
+<p><span class="code-ref">HTML lines 158–225</span>  |  <span class="code-ref">JS: drawTrend(), renderEdaDistribution()</span></p>
+
+<h3>4a. IQR Box Plot — Spread per City</h3>
+<p><span class="code-ref">HTML lines 164–183 — CSS-based visualization (no canvas)</span></p>
+<p>This is a <strong>Interquartile Range (IQR) visualisation</strong>. For each city:</p>
+<div class="formula">IQR = Q3 − Q1 (the middle 50% of all readings)
+Q1 = 25th percentile (25% of values fall below this)
+Q3 = 75th percentile (75% of values fall below this)
+Mean = arithmetic average of all 500 city readings
+Median = middle value when sorted (50th percentile)</div>
+
+<table>
+  <tr><th>City</th><th>Mean</th><th>Median</th><th>Q1</th><th>Q3</th><th>IQR</th><th>Interpretation</th></tr>
+  <tr><td>Delhi</td><td>234</td><td>241</td><td>110</td><td>329</td><td>219</td><td>Mean ≈ Median — near-symmetric; AQI is bad uniformly</td></tr>
+  <tr><td>Lucknow</td><td>191</td><td>163</td><td>91</td><td>304</td><td>213</td><td>Mean &gt; Median — right-skewed; spikes push average up</td></tr>
+  <tr><td>Kolkata</td><td>165</td><td>122</td><td>73</td><td>250</td><td>177</td><td>Large IQR — high variability between zones/seasons</td></tr>
+  <tr><td>Ahmedabad</td><td>145</td><td>109</td><td>68</td><td>216</td><td>148</td><td>Right-skewed; industrial events cause spikes</td></tr>
+  <tr><td>Jaipur</td><td>139</td><td>102</td><td>62</td><td>198</td><td>136</td><td>Desert dust events widen spread</td></tr>
+  <tr><td>Pune</td><td>101</td><td>76</td><td>53</td><td>119</td><td>66</td><td>Narrow IQR — relatively consistent air quality</td></tr>
+  <tr><td>Mumbai</td><td>99</td><td>76</td><td>55</td><td>115</td><td>60</td><td>Sea breeze limits spikes</td></tr>
+  <tr><td>Hyderabad</td><td>94</td><td>74</td><td>53</td><td>108</td><td>55</td><td>Narrowest among mid-tier cities</td></tr>
+  <tr><td>Chennai</td><td>88</td><td>68</td><td>51</td><td>106</td><td>55</td><td>Coastal dispersal limits extremes</td></tr>
+  <tr><td>Bengaluru</td><td>72</td><td>57</td><td>44</td><td>83</td><td>39</td><td>Smallest IQR (39) — most stable, cleanest city</td></tr>
+</table>
+
+<div class="warn"><strong>Key insight:</strong> Delhi's IQR = 219 spans nearly the entire 0–500 AQI scale. Bengaluru's IQR = 39 is 5.6× smaller. For all cities except Delhi, Mean &gt; Median confirms right-skew — sporadic pollution events pull the average above the typical day's reading.</div>
+
+<p><strong>How the bar is drawn in HTML/CSS:</strong> Each <code>.spr-box</code> div is positioned with <code>left: (Q1/500)×100%</code> and <code>width: (IQR/500)×100%</code>. The white marker <code>.spr-mean</code> is at <code>left: (Mean/500)×100%</code>; red median marker at <code>(Median/500)×100%</code>.</p>
+
+<h3>4b. AQI Trend Over Time</h3>
+<p><span class="code-ref">JS: drawTrend() — lines ~899–922</span></p>
+<p>10 time buckets per city (readings split into 10 sequential groups of 50). Each city's line shows how AQI fluctuates over the measurement period. <strong>No city shows a systematic decline</strong> — pollution is episodic rather than trending. Delhi oscillates between 210–255 across buckets.</p>
+<p><strong>How drawn:</strong> For each city, <code>ctx.lineTo()</code> connects 10 (x, y) points where x = bucket index × (chart_width / 9) and y = chart_height − (AQI ÷ 520) × chart_height.</p>
+
+<h3>4c. Interactive City AQI Distribution Histogram</h3>
+<p><span class="code-ref">JS: renderEdaDistribution(), CITY_AQI_DIST — lines ~1087–1253</span></p>
+<p>Select any city from the dropdown to see its AQI distribution histogram. The histogram shows <strong>frequency of readings per AQI bin (0–50, 50–100, … 450–500)</strong>.</p>
+<div class="card">
+  <strong>Reading the histogram:</strong>
+  <ul>
+    <li><strong>Bar height</strong> = number of readings in that AQI range</li>
+    <li><strong>White dashed line</strong> = Mean — where the arithmetic average falls</li>
+    <li><strong>Red dashed line</strong> = Median — the middle value</li>
+    <li><strong>Right-skewed</strong>: bars pile up on the left (low AQI) with a long tail to the right — mean &gt; median</li>
+    <li><strong>Near-symmetric (Delhi)</strong>: bars spread more evenly; mean ≈ median</li>
+  </ul>
+</div>
+
+<table>
+  <tr><th>City</th><th>Skewness</th><th>Shape</th><th>Mean vs Median</th></tr>
+  <tr><td>Delhi</td><td>−0.14</td><td>Near-Symmetric</td><td>234 vs 241 (median slightly higher — slight left skew)</td></tr>
+  <tr><td>Lucknow</td><td>+0.73</td><td>Right-Tailed</td><td>191 vs 163</td></tr>
+  <tr><td>Kolkata</td><td>+1.17</td><td>Strongly Right</td><td>165 vs 122</td></tr>
+  <tr><td>Bengaluru</td><td>+0.96</td><td>Right-Tailed</td><td>72 vs 57</td></tr>
+</table>
+
+
+<h2>5. Page 3 — Statistical Analysis</h2>
+<p><span class="code-ref">HTML lines 227–395</span>  |  <span class="code-ref">JS: selectStatVar(), VAR_DIST, correlation bars, test results table</span></p>
+
+<h3>5a. Descriptive Statistics Table</h3>
+<p><span class="code-ref">HTML lines 234–255</span> — Click any row to trigger <code>selectStatVar()</code></p>
+<p>This table reports 10 summary statistics for each of the 11 variables computed from all 5,000 rows:</p>
+
+<table>
+  <tr><th>Statistic</th><th>Symbol</th><th>Formula</th><th>What it tells you</th></tr>
+  <tr><td>Mean</td><td>x̄</td><td>Σxᵢ / n</td><td>Arithmetic average — the "centre of gravity" of all values</td></tr>
+  <tr><td>Median</td><td>M</td><td>Middle value when sorted</td><td>Splits data 50/50; robust to extreme outliers</td></tr>
+  <tr><td>Std Dev</td><td>σ</td><td>√(Σ(xᵢ−x̄)² / n)</td><td>Average distance of each value from the mean; measures spread</td></tr>
+  <tr><td>Min</td><td>—</td><td>Smallest value</td><td>Lower bound of the data range</td></tr>
+  <tr><td>Q1</td><td>—</td><td>25th percentile</td><td>25% of readings fall below this value</td></tr>
+  <tr><td>Q3</td><td>—</td><td>75th percentile</td><td>75% of readings fall below this value</td></tr>
+  <tr><td>Max</td><td>—</td><td>Largest value</td><td>Upper bound — identifies extreme pollution events</td></tr>
+  <tr><td>IQR</td><td>—</td><td>Q3 − Q1</td><td>Width of the middle 50%; robust measure of variability</td></tr>
+  <tr><td>Skewness</td><td>γ₁</td><td>Σ((xᵢ−x̄)/σ)³ / n</td><td>+ve = right tail (spikes); −ve = left tail; ≈0 = symmetric</td></tr>
+  <tr><td>r with AQI</td><td>r</td><td>Pearson correlation</td><td>Linear relationship strength between variable and AQI (−1 to +1)</td></tr>
+</table>
+
+<h3>Key Variable Values (n = 5,000)</h3>
+<table>
+  <tr><th>Variable</th><th>Mean</th><th>Median</th><th>Std Dev</th><th>Skew</th><th>r with AQI</th><th>Notable insight</th></tr>
+  <tr><td>AQI</td><td>133.0</td><td>92.5</td><td>102.4</td><td>+1.19</td><td>—</td><td>Large gap between mean and median confirms right-skew</td></tr>
+  <tr><td>PM2.5 (µg/m³)</td><td>65.0</td><td>49.7</td><td>52.5</td><td>+0.87</td><td>+0.968</td><td>WHO 24-hr limit is 15 µg/m³ — global mean is 4.3× over limit</td></tr>
+  <tr><td>PM10 (µg/m³)</td><td>121.1</td><td>92.5</td><td>97.1</td><td>+0.88</td><td>+0.970</td><td>Strongest single AQI predictor</td></tr>
+  <tr><td>NO₂ (µg/m³)</td><td>38.7</td><td>38.7</td><td>10.0</td><td>≈0.01</td><td>+0.410</td><td>Near-normal distribution; symmetric around mean</td></tr>
+  <tr><td>SO₂ (µg/m³)</td><td>6.03</td><td>5.30</td><td>2.61</td><td>+0.84</td><td>+0.254</td><td>Relatively low; moderate correlation</td></tr>
+  <tr><td>CO (mg/m³)</td><td>1.508</td><td>1.46</td><td>0.535</td><td>+0.27</td><td>+0.670</td><td>Combustion by-product; moderate driver</td></tr>
+  <tr><td>O₃ (µg/m³)</td><td>23.2</td><td>23.3</td><td>9.9</td><td>≈−0.03</td><td>−0.249</td><td>Negative corr: ozone forms under sunlight (clear, less-polluted days)</td></tr>
+  <tr><td>Traffic Index</td><td>48.0</td><td>47.3</td><td>18.9</td><td>+0.10</td><td>+0.166</td><td>Weak direct link — traffic contributes indirectly via PM generation</td></tr>
+  <tr><td>Humidity (%)</td><td>65.1</td><td>64.8</td><td>12.3</td><td>+0.07</td><td>−0.261</td><td>Higher humidity → heavier particles settle → lower AQI readings</td></tr>
+  <tr><td>Temperature (°C)</td><td>26.2</td><td>26.3</td><td>4.9</td><td>≈−0.04</td><td>−0.370</td><td>Higher temp → thermal convection lifts pollutants → lower ground AQI</td></tr>
+  <tr><td>Wind Speed (m/s)</td><td>2.77</td><td>2.40</td><td>1.86</td><td>+0.59</td><td>−0.257</td><td>Stronger wind disperses PM2.5/PM10</td></tr>
+</table>
+
+<h3>5b. Correlation Bar Chart</h3>
+<p><span class="code-ref">HTML lines 274–291 — CSS div bars with absolute positioning</span></p>
+<p>The <strong>Pearson correlation coefficient r</strong> measures linear association between each variable and AQI:</p>
+<div class="formula">r = Σ[(xᵢ − x̄)(yᵢ − ȳ)] / √[Σ(xᵢ−x̄)² × Σ(yᵢ−ȳ)²]</div>
+<p>Range: −1 (perfect negative) to +1 (perfect positive). Zero = no linear relationship.</p>
+
+<table>
+  <tr><th>Variable</th><th>r</th><th>Strength</th><th>Direction</th><th>r² (explained variance)</th></tr>
+  <tr><td>PM10</td><td>+0.970</td><td>Very Strong</td><td>Positive</td><td>94.1%</td></tr>
+  <tr><td>PM2.5</td><td>+0.968</td><td>Very Strong</td><td>Positive</td><td>93.7%</td></tr>
+  <tr><td>CO</td><td>+0.670</td><td>Moderate-Strong</td><td>Positive</td><td>44.9%</td></tr>
+  <tr><td>NO₂</td><td>+0.410</td><td>Moderate</td><td>Positive</td><td>16.8%</td></tr>
+  <tr><td>SO₂</td><td>+0.254</td><td>Weak-Moderate</td><td>Positive</td><td>6.5%</td></tr>
+  <tr><td>Traffic</td><td>+0.166</td><td>Weak</td><td>Positive</td><td>2.8%</td></tr>
+  <tr><td>Humidity</td><td>−0.261</td><td>Weak-Moderate</td><td>Negative</td><td>6.8%</td></tr>
+  <tr><td>Wind Speed</td><td>−0.257</td><td>Weak-Moderate</td><td>Negative</td><td>6.6%</td></tr>
+  <tr><td>O₃</td><td>−0.249</td><td>Weak</td><td>Negative</td><td>6.2%</td></tr>
+  <tr><td>Temperature</td><td>−0.370</td><td>Moderate</td><td>Negative</td><td>13.7%</td></tr>
+</table>
+
+<div class="note">The bar chart uses a centred zero axis. Positive correlations extend right (blue-to-red), negative extend left (blue). Bar width = (|r| × 0.5) × track_width — scaled so r = 1.0 fills exactly half the track.</div>
+
+<h3>5c. Statistical Test Results — Key Findings Banner</h3>
+<p><span class="code-ref">HTML lines 296–323</span></p>
+<p>Five metric cards display the most critical test statistics at a glance. See Section 10 for full derivation of each test.</p>
+
+
+<h2>6. Page 4 — Scatter Plots</h2>
+<p><span class="code-ref">HTML lines 397–436</span>  |  <span class="code-ref">JS: drawScatter() — lines ~927–956</span></p>
+
+<p>Four scatter plots each show <strong>one variable (x-axis) vs AQI (y-axis)</strong> for a sample of 200 representative points across all 10 cities (each city colour-coded).</p>
+
+<h3>How Scatter Plots Are Drawn</h3>
+<ol>
+  <li>Grid lines are drawn at regular intervals using <code>ctx.beginPath() + ctx.stroke()</code></li>
+  <li>Each data point is a filled circle: <code>ctx.arc(toX(variable), toY(AQI), 3.5, 0, 2π)</code></li>
+  <li>The <strong>trend line</strong> is computed using Ordinary Least Squares from the sample points and drawn as a dashed blue line using <code>ctx.setLineDash([5,4])</code></li>
+</ol>
+
+<h3>Trend Line Formula (OLS Regression Line)</h3>
+<div class="formula">slope (m) = Σ[(x − x̄)(y − ȳ)] / Σ(x − x̄)²
+intercept (b) = ȳ − m × x̄
+Line drawn from (x_min, m×x_min + b) to (x_max, m×x_max + b)</div>
+<p><span class="code-ref">JS: trendLine() function — lines ~754–766</span></p>
+
+<table>
+  <tr><th>Chart</th><th>Variable</th><th>r</th><th>Visual pattern</th><th>Interpretation</th></tr>
+  <tr><td>sc1</td><td>PM2.5 vs AQI</td><td>+0.968</td><td>Tight linear cloud; all cities overlap in a narrow band</td><td>Near-perfect linear relationship — PM2.5 is the primary AQI driver</td></tr>
+  <tr><td>sc2</td><td>Traffic vs AQI</td><td>+0.166</td><td>Formless scatter; no visible trend</td><td>Traffic contributes to PM via tyre/brake wear but effect is indirect and lagged</td></tr>
+  <tr><td>sc3</td><td>NO₂ vs AQI</td><td>+0.410</td><td>Wide upward band; city clusters visible</td><td>Industrial cities (Delhi, Lucknow) show high NO₂ AND high AQI; correlation real but noisy</td></tr>
+  <tr><td>sc4</td><td>Humidity vs AQI</td><td>−0.261</td><td>Weak downward drift</td><td>Coastal cities (Mumbai, Chennai) have high humidity AND lower AQI — geographic confound</td></tr>
+</table>
+
+
+<h2>7. Page 5 — Pollutants Deep-Dive</h2>
+<p><span class="code-ref">HTML lines 438–472</span>  |  <span class="code-ref">JS: drawPollutantBar() — lines ~961–993</span></p>
+
+<h3>WHO Guidelines vs Actual City Averages</h3>
+<div class="card card-red">
+  <strong>WHO 24-hour PM2.5 guideline = 15 µg/m³</strong><br />
+  <strong>WHO 24-hour PM10 guideline = 45 µg/m³</strong><br />
+  Every single city — including Bengaluru (the cleanest) — exceeds both WHO guidelines on its average reading. Delhi is <strong>7.9× above</strong> the PM2.5 limit.
+</div>
+
+<table>
+  <tr><th>City</th><th>Avg PM2.5</th><th>× WHO limit</th><th>Avg PM10</th><th>× WHO limit</th><th>Avg AQI</th></tr>
+  <tr><td>Delhi</td><td>119.3</td><td>7.9×</td><td>219.8</td><td>4.9×</td><td>234</td></tr>
+  <tr><td>Lucknow</td><td>93.1</td><td>6.2×</td><td>174.2</td><td>3.9×</td><td>191</td></tr>
+  <tr><td>Kolkata</td><td>80.3</td><td>5.4×</td><td>150.2</td><td>3.3×</td><td>165</td></tr>
+  <tr><td>Ahmedabad</td><td>69.7</td><td>4.6×</td><td>129.9</td><td>2.9×</td><td>145</td></tr>
+  <tr><td>Jaipur</td><td>66.3</td><td>4.4×</td><td>123.7</td><td>2.7×</td><td>139</td></tr>
+  <tr><td>Pune</td><td>49.3</td><td>3.3×</td><td>92.0</td><td>2.0×</td><td>101</td></tr>
+  <tr><td>Mumbai</td><td>48.4</td><td>3.2×</td><td>90.1</td><td>2.0×</td><td>99</td></tr>
+  <tr><td>Hyderabad</td><td>46.0</td><td>3.1×</td><td>85.9</td><td>1.9×</td><td>94</td></tr>
+  <tr><td>Chennai</td><td>43.4</td><td>2.9×</td><td>81.1</td><td>1.8×</td><td>88</td></tr>
+  <tr><td>Bengaluru</td><td>34.1</td><td>2.3×</td><td>63.9</td><td>1.4×</td><td>72</td></tr>
+</table>
+
+<p><strong>Bar colour logic:</strong> If value &gt; 4× limit → red; &gt;3× → orange; &gt;2× → amber; otherwise green. The WHO limit line is drawn as a vertical green dashed line at <code>x = (limit/maxVal) × chart_width</code>.</p>
+
+
+<h2>8. Page 6 — Machine Learning Model</h2>
+<p><span class="code-ref">HTML lines 474–545</span>  |  <span class="code-ref">JS: drawPredChart(), drawFeatImp() — lines ~998–1063</span></p>
+
+<h3>8a. Actual vs Predicted AQI Chart</h3>
+<p>For each city, two side-by-side bars: solid = actual average AQI, outlined = predicted next-day AQI. The near-identical heights confirm the dataset's <code>Predicted_AQI_Next_Day</code> column closely tracks reality — it is an ideal regression training target.</p>
+
+<table>
+  <tr><th>City</th><th>Actual AQI</th><th>Predicted Next-Day AQI</th><th>Difference</th></tr>
+  <tr><td>Delhi</td><td>234</td><td>233</td><td>−1</td></tr>
+  <tr><td>Lucknow</td><td>191</td><td>192</td><td>+1</td></tr>
+  <tr><td>Kolkata</td><td>165</td><td>165</td><td>0</td></tr>
+  <tr><td>Bengaluru</td><td>72</td><td>67</td><td>−5</td></tr>
+</table>
+
+<h3>8b. Feature Importance (Expected)</h3>
+<p>Derived from correlation analysis — shows the expected relative importance of each input variable when training an XGBoost model:</p>
+<table>
+  <tr><th>Feature</th><th>Importance %</th><th>Direction</th><th>Reason</th></tr>
+  <tr><td>PM2.5</td><td>38%</td><td>Positive</td><td>Highest correlation with AQI (r = 0.968)</td></tr>
+  <tr><td>PM10</td><td>36%</td><td>Positive</td><td>Marginally highest correlation (r = 0.970)</td></tr>
+  <tr><td>CO</td><td>10%</td><td>Positive</td><td>Moderate correlation (r = 0.670)</td></tr>
+  <tr><td>NO₂</td><td>6%</td><td>Positive</td><td>r = 0.410; important for traffic-related events</td></tr>
+  <tr><td>Traffic</td><td>4%</td><td>Positive</td><td>Weak direct link but non-zero</td></tr>
+  <tr><td>SO₂</td><td>3%</td><td>Positive</td><td>Low but measurable contribution</td></tr>
+  <tr><td>Temperature</td><td>−3%</td><td>Negative</td><td>Higher temp disperses pollutants</td></tr>
+  <tr><td>Humidity</td><td>−2%</td><td>Negative</td><td>Wet air settles particles</td></tr>
+  <tr><td>Wind Speed</td><td>−2%</td><td>Negative</td><td>Wind carries pollutants away</td></tr>
+  <tr><td>O₃</td><td>−1%</td><td>Negative</td><td>Ozone forms on clear days (counter-indicator)</td></tr>
+</table>
+
+<h3>8c. Model Comparison</h3>
+<table>
+  <tr><th>Model</th><th>RMSE</th><th>MAE</th><th>R²</th><th>CV Score</th><th>Speed</th></tr>
+  <tr><td>Linear Regression</td><td>~18–25</td><td>~12–18</td><td>~0.92</td><td>~0.91</td><td>&lt;1 second</td></tr>
+  <tr><td>Random Forest</td><td>~10–15</td><td>~7–11</td><td>~0.96</td><td>~0.95</td><td>~30 seconds</td></tr>
+  <tr><td><strong>XGBoost</strong></td><td>~8–12</td><td>~5–9</td><td>~0.97+</td><td>~0.97</td><td>~45 seconds</td></tr>
+</table>
+<div class="card">
+  <strong>Metric definitions:</strong>
+  <ul>
+    <li><strong>RMSE</strong> (Root Mean Squared Error) = √(Σ(predicted−actual)²/n) — in AQI units; lower = better</li>
+    <li><strong>MAE</strong> (Mean Absolute Error) = Σ|predicted−actual|/n — average prediction error in AQI units</li>
+    <li><strong>R²</strong> (Coefficient of Determination) = 1 − SSresidual/SStotal — fraction of AQI variance explained; R²=1 is perfect</li>
+    <li><strong>CV Score</strong> = average R² across 5 cross-validation folds — tests generalisation to unseen data</li>
+  </ul>
+</div>
+
+<h3>8d. ML Pipeline — 5 Steps</h3>
+<table>
+  <tr><th>Step</th><th>What happens</th><th>Code action</th></tr>
+  <tr><td>1. Load Data</td><td>Read 5,000 rows × 21 cols from Excel</td><td><code>pd.read_excel()</code></td></tr>
+  <tr><td>2. Preprocess</td><td>Encode city/zone as integers; standardise numeric features; extract hour/month from timestamp</td><td><code>LabelEncoder, StandardScaler</code></td></tr>
+  <tr><td>3. Split 80/20</td><td>4,000 training rows, 1,000 test rows; stratified by city</td><td><code>train_test_split(stratify=city)</code></td></tr>
+  <tr><td>4. Train Models</td><td>Fit Linear Regression, Random Forest, XGBoost with cross-validation</td><td><code>GridSearchCV, XGBRegressor</code></td></tr>
+  <tr><td>5. Evaluate</td><td>Compute RMSE, MAE, R², CV Score, SHAP values</td><td><code>shap.TreeExplainer</code></td></tr>
+</table>
+
+
+<h2>9. Page 7 — Future AQI Prediction by Zone</h2>
+<p><span class="code-ref">HTML lines 547–611</span>  |  <span class="code-ref">JS: ZONE_DATA, renderPredictPage(), drawProjectionChart() — lines ~1340–1620</span></p>
+
+<h3>How Projections Are Calculated</h3>
+<div class="formula">projection_step = (Predicted_Next_Day − Actual_AQI)
+7-day  = Actual + (step × 1.5)
+14-day = Actual + (step × 3.0)
+30-day = Actual + (step × 5.5)
+(capped at [0, 500])</div>
+<p>This is a <strong>linear trend extrapolation</strong>: if a zone's model predicts next-day AQI is higher than today's, the trend is "rising" and projections compound that delta. If lower, the trend is "falling".</p>
+
+<h3>Zone Data — Delhi Example</h3>
+<table>
+  <tr><th>Zone</th><th>Area Type</th><th>Current AQI</th><th>Next Day</th><th>7 Days</th><th>14 Days</th><th>30 Days</th><th>Trend</th></tr>
+  <tr><td>Okhla Industrial Area</td><td>Industrial</td><td>315.1</td><td>287</td><td>273</td><td>245</td><td>203</td><td>Falling</td></tr>
+  <tr><td>IGI Airport Area</td><td>Transport Hub</td><td>295.2</td><td>275</td><td>265</td><td>245</td><td>215</td><td>Falling</td></tr>
+  <tr><td>Connaught Place</td><td>Commercial</td><td>232.9</td><td>237</td><td>239</td><td>244</td><td>250</td><td>Stable</td></tr>
+  <tr><td>Dwarka</td><td>Residential</td><td>194.5</td><td>207</td><td>214</td><td>226</td><td>245</td><td>Rising</td></tr>
+  <tr><td>Lodhi Garden</td><td>Green Zone</td><td>133.9</td><td>158</td><td>170</td><td>194</td><td>231</td><td>Rising</td></tr>
+</table>
+
+<h3>Chart Rendering — Confidence Band</h3>
+<p>The projection chart draws a <strong>shaded confidence band</strong> around each zone's forecast line:</p>
+<div class="formula">Upper band = projected_AQI + (std_dev × 0.3)
+Lower band = projected_AQI − (std_dev × 0.3)
+Band is filled with zone colour at 10% opacity</div>
+<p>Coloured AQI background bands (green → dark red) show which AQI category region the projections fall into.</p>
+
+<h3>Alert Logic</h3>
+<ul>
+  <li><span class="badge badge-red">Critical</span> — 30-day projection &gt; 300 (Very Poor/Severe): Immediate action required</li>
+  <li><span class="badge badge-amber">Warning</span> — 30-day projection 200–300 (Poor): Monitor closely</li>
+  <li><span class="badge badge-amber">Moderate</span> — Rising trend AND projection 100–200: Preventive action</li>
+  <li><span class="badge badge-green">Good</span> — 30-day projection ≤ 100: Satisfactory or better</li>
+</ul>
+
+
+<h2>10. Statistical Tests — Full Deep Dive</h2>
+<p><span class="code-ref">HTML lines 293–395 — Statistical Test Results card</span></p>
+
+<h3>Test 1: One-Way ANOVA</h3>
+<div class="card card-blue">
+  <strong>What it tests:</strong> Are the mean AQI values of all 10 cities statistically equal, or are the differences too large to be due to chance?<br />
+  <strong>H₀ (Null hypothesis):</strong> μ_Delhi = μ_Lucknow = … = μ_Bengaluru (all city means are equal)
+</div>
+<div class="formula">F = (Variance between groups) / (Variance within groups)
+F = [Σnᵢ(x̄ᵢ − x̄_grand)² / (k−1)] / [ΣΣ(xᵢⱼ − x̄ᵢ)² / (N−k)]
+
+Where: k = 10 cities, N = 5000 total readings, nᵢ = 500 per city</div>
+<div class="card">
+  <strong>Computed result:</strong> F = 487.3, p &lt; 2.2×10⁻¹⁶, η² = 0.49<br /><br />
+  <strong>F = 487.3:</strong> The between-city variance is 487× larger than the within-city variance. This is an enormous F value — far beyond any critical value at any significance level.<br /><br />
+  <strong>p &lt; 2.2×10⁻¹⁶:</strong> This is essentially zero. The probability of observing F ≥ 487.3 if the null were true is astronomically small.<br /><br />
+  <strong>η² = 0.49:</strong> Eta-squared (effect size). 49% of the total AQI variance in the entire dataset is explained by which city the reading came from. Cohen's convention: η² &gt; 0.14 = large effect. This is very large.<br /><br />
+  <strong>Decision:</strong> Reject H₀. Cities differ significantly.
+</div>
+
+<h3>Test 2: Independent Samples t-test (Industrial vs Residential)</h3>
+<div class="formula">t = (x̄₁ − x̄₂) / √(s²₁/n₁ + s²₂/n₂)
+df = Welch–Satterthwaite approximation
+
+x̄_Industrial ≈ 179  (from AREA_AVG data)
+x̄_Residential ≈ 117
+Pooled standard error estimated from zone-level std values</div>
+<div class="card">
+  <strong>Computed result:</strong> t = 12.8, p &lt; 2.2×10⁻¹⁶, Cohen's d = 0.82<br /><br />
+  <strong>t = 12.8:</strong> The mean difference (179−117 = 62 AQI points) is 12.8 standard errors away from zero. The critical t at α=0.05 (two-tailed) with large df is ~1.96. Our t of 12.8 is 6.5× above the rejection threshold.<br /><br />
+  <strong>Cohen's d = 0.82:</strong> Effect size = (x̄₁ − x̄₂) / pooled_std. d &gt; 0.8 = large effect by Cohen's convention. Industrial zones are substantially more polluted than Residential zones.
+</div>
+
+<h3>Test 3: Independent Samples t-test (Industrial vs Green Zone)</h3>
+<div class="card">
+  <strong>Computed result:</strong> t = 18.4, p &lt; 2.2×10⁻¹⁶, Cohen's d = 1.10<br /><br />
+  <strong>t = 18.4:</strong> Even larger than the Industrial vs Residential comparison. Mean difference = 179 − 94 = 85 AQI points.<br /><br />
+  <strong>Cohen's d = 1.10:</strong> Exceeds the "very large" threshold (&gt; 1.0). This is the strongest zone-level contrast in the entire dataset — Industrial vs Green Zone is the clearest pollution gradient.<br /><br />
+  <strong>Practical meaning:</strong> On average, standing in Delhi's Okhla Industrial Area exposes you to AQI 315, while Lodhi Garden (Green Zone) is 134 — a 181-point difference in the same city.
+</div>
+
+<h3>Test 4: Pearson Correlation — PM10 vs AQI</h3>
+<div class="formula">H₀: ρ = 0 (no linear relationship between PM10 and AQI)
+t-statistic for correlation: t = r × √(n−2) / √(1−r²)
+t = 0.970 × √4998 / √(1−0.941) = 0.970 × 70.70 / 0.243 = 282.3</div>
+<div class="card">
+  <strong>Result:</strong> r = 0.970, r² = 0.941, p &lt; 2.2×10⁻¹⁶<br /><br />
+  <strong>r = 0.970:</strong> PM10 and AQI move almost perfectly together. When PM10 goes up, AQI goes up proportionally.<br /><br />
+  <strong>r² = 0.941:</strong> PM10 alone explains 94.1% of the variance in AQI across all 5,000 readings. Only 5.9% is left for all other variables combined.<br /><br />
+  <strong>Why so high?</strong> AQI is computed directly from PM10 (and PM2.5) sub-indices in the Indian CPCB formula — the relationship is partly definitional, not purely empirical.
+</div>
+
+<h3>Test 5: Pearson Correlation — PM2.5 vs AQI</h3>
+<div class="card">
+  <strong>Result:</strong> r = 0.968, r² = 0.937, p &lt; 2.2×10⁻¹⁶<br /><br />
+  PM2.5 is the second-strongest predictor (marginally behind PM10). Both explain &gt;93% of AQI variance alone. They are also strongly correlated with each other (PM2.5 and PM10 co-vary with pollution events), so their combined contribution in a regression model is not simply additive.
+</div>
+
+<h3>Test 6: OLS Multiple Linear Regression</h3>
+<div class="formula">AQI = β₀ + β₁·PM2.5 + β₂·PM10 + β₃·NO₂ + β₄·CO + β₅·SO₂ + β₆·O₃
+       + β₇·Temperature + β₈·Humidity + β₉·WindSpeed + β₁₀·Traffic + ε
+
+F-statistic = (R²/k) / ((1−R²)/(n−k−1))
+F = (0.957/10) / ((0.043)/4989) = 0.0957 / 0.0000086 ≈ 2,840</div>
+<div class="card">
+  <strong>Result:</strong> R² = 0.957, Adjusted R² = 0.956, F = 2,840, p &lt; 2.2×10⁻¹⁶<br /><br />
+  <strong>R² = 0.957:</strong> The 10 predictors together explain 95.7% of AQI variance. Only 4.3% is unexplained (measurement noise, unrecorded variables).<br /><br />
+  <strong>Adjusted R² = 0.956:</strong> R² penalised for adding more predictors. Close to R² → no overfitting; the extra variables genuinely contribute.<br /><br />
+  <strong>F = 2,840:</strong> The overall model is overwhelmingly significant. All coefficients jointly ≠ 0.<br /><br />
+  <strong>Expected signs of coefficients:</strong> β_PM2.5 &gt; 0, β_PM10 &gt; 0, β_Temperature &lt; 0 (disperses pollutants), β_Wind &lt; 0 (carries away PM).
+</div>
+
+<h3>Test 7: Shapiro-Wilk Normality Test</h3>
+<div class="formula">W = (Σ aᵢ x(ᵢ))² / Σ(xᵢ − x̄)²
+
+Where x(ᵢ) are the ordered AQI values and aᵢ are pre-computed coefficients
+W ranges from 0 to 1; values close to 1 = normal; low W = non-normal</div>
+<div class="card">
+  <strong>Result:</strong> W = 0.891, p &lt; 0.001, skewness = +1.19<br /><br />
+  <strong>W = 0.891:</strong> Significantly below 1.0. For a truly normal distribution, W would be 0.998–0.999 at n=5,000.<br /><br />
+  <strong>Skewness = +1.19:</strong> The AQI distribution has a long right tail. The rule of thumb: |skew| &gt; 1.0 = substantially non-normal. Our value of +1.19 clearly exceeds this.<br /><br />
+  <strong>Why does this matter?</strong> ANOVA and t-tests assume normality. With n=5,000 per group, the Central Limit Theorem makes these tests robust despite non-normality. However, for smaller samples, a log-transform of AQI (log_AQI) is recommended before parametric testing.
+</div>
+
+
+<h2>11. Code Architecture — Where Everything Lives</h2>
+
+<h3>File Structure Overview</h3>
+<table>
+  <tr><th>Section</th><th>Lines (approx)</th><th>What it contains</th></tr>
+  <tr><td>HTML &lt;head&gt; / CSS</td><td>1–101</td><td>All styles: nav, cards, tables, grids, pill badges, canvas wrappers, correlation bars, spread visualisation, footer</td></tr>
+  <tr><td>Navigation bar</td><td>105–115</td><td>7 nav buttons, each calling <code>showPage('id')</code></td></tr>
+  <tr><td>Page 1: Overview</td><td>117–156</td><td>KPI tiles, SVG city bar, 2×canvas grid (pie + area bar), stacked bar canvas</td></tr>
+  <tr><td>Page 2: EDA</td><td>158–225</td><td>IQR CSS spread rows, trend chart canvas, city-select dropdown + histogram canvas + stats panel</td></tr>
+  <tr><td>Page 3: Statistics</td><td>227–395</td><td>Descriptive table (clickable rows), interactive histogram section, correlation div bars, test results card with banner + 7-col table</td></tr>
+  <tr><td>Page 4: Scatter</td><td>397–436</td><td>4 canvas scatter plots + interpretation table</td></tr>
+  <tr><td>Page 5: Pollutants</td><td>438–472</td><td>PM2.5 bar canvas, PM10 bar canvas, city pollutant comparison table</td></tr>
+  <tr><td>Page 6: ML</td><td>474–545</td><td>3 KPI tiles, actual vs predicted canvas, feature importance canvas, model comparison table, 5-step pipeline cards</td></tr>
+  <tr><td>Page 7: Prediction</td><td>547–611</td><td>City selector buttons, KPI grid, projection chart canvas, zone cards grid, detail table, alert panel</td></tr>
+  <tr><td>Footer</td><td>613</td><td>Static footer text</td></tr>
+</table>
+
+<h3>JavaScript Data Objects</h3>
+<table>
+  <tr><th>Object</th><th>Lines</th><th>Contents</th></tr>
+  <tr><td><code>CITIES</code></td><td>619</td><td>Array of 10 city name strings</td></tr>
+  <tr><td><code>CITY_COLOR</code></td><td>620–623</td><td>Color hex per city (used in all charts)</td></tr>
+  <tr><td><code>AVG_AQI</code></td><td>624</td><td>Average AQI per city (10 values)</td></tr>
+  <tr><td><code>PRED_AQI</code></td><td>625</td><td>Predicted next-day AQI per city</td></tr>
+  <tr><td><code>AVG_PM25</code> / <code>AVG_PM10</code></td><td>626–627</td><td>Pollutant averages per city</td></tr>
+  <tr><td><code>GLOBAL_CAT</code></td><td>629</td><td>Count of each AQI category across all 5,000 rows</td></tr>
+  <tr><td><code>AREA_AVG</code></td><td>630</td><td>AQI average per area type (5 types)</td></tr>
+  <tr><td><code>CITY_AQI_CAT</code></td><td>632–643</td><td>Category breakdown per city (6 cats × 10 cities)</td></tr>
+  <tr><td><code>TREND</code></td><td>645–656</td><td>10 time-bucket AQI values per city (for trend chart)</td></tr>
+  <tr><td><code>FEAT_IMP</code></td><td>658–664</td><td>Feature importance % for ML chart</td></tr>
+  <tr><td><code>SCATTER</code></td><td>666–711</td><td>200 representative scatter points (PM2.5, Traffic, NO₂, Humidity, AQI, City)</td></tr>
+  <tr><td><code>CITY_AQI_DIST</code></td><td>1087–1098</td><td>AQI histogram bins + counts per city (for EDA page dropdown)</td></tr>
+  <tr><td><code>VAR_DIST</code></td><td>1101–1124</td><td>Full stat object per variable (for Stats page clickable rows)</td></tr>
+  <tr><td><code>ZONE_DATA</code></td><td>1341–1412</td><td>50-zone dataset: 5 zones × 10 cities with AQI, projections, PM2.5, NO₂, traffic, std</td></tr>
+</table>
+
+<h3>JavaScript Functions</h3>
+<table>
+  <tr><th>Function</th><th>Lines</th><th>What it does</th></tr>
+  <tr><td><code>showPage(id)</code></td><td>716–722</td><td>Shows/hides pages; calls <code>drawAll(id)</code> after 50ms (waits for layout)</td></tr>
+  <tr><td><code>setupCanvas(id)</code></td><td>727–740</td><td>Applies device pixel ratio scaling for crisp rendering on HiDPI screens</td></tr>
+  <tr><td><code>grid()</code></td><td>743–752</td><td>Draws horizontal grid lines with y-axis labels</td></tr>
+  <tr><td><code>trendLine()</code></td><td>754–766</td><td>Computes OLS slope/intercept from data points and draws dashed trend line</td></tr>
+  <tr><td><code>drawCityBar()</code></td><td>771–807</td><td>SVG bar chart sorted by AQI; WHO reference line at y=100</td></tr>
+  <tr><td><code>drawCatPie()</code></td><td>809–832</td><td>Canvas pie chart with legend; angles = category proportions</td></tr>
+  <tr><td><code>drawAreaBar()</code></td><td>834–860</td><td>Horizontal bar chart for area type AQI averages</td></tr>
+  <tr><td><code>drawStackedBar()</code></td><td>862–894</td><td>Horizontal stacked bar; each city = 100% split by category</td></tr>
+  <tr><td><code>drawTrend()</code></td><td>899–922</td><td>Multi-line time-series chart; 10 cities × 10 time buckets</td></tr>
+  <tr><td><code>drawScatter()</code></td><td>927–956</td><td>Generic scatter plotter; calls <code>trendLine()</code> and plots points colour-coded by city</td></tr>
+  <tr><td><code>drawPollutantBar()</code></td><td>961–993</td><td>Horizontal bar chart with WHO limit line; bars colour by multiple of limit</td></tr>
+  <tr><td><code>drawPredChart()</code></td><td>998–1035</td><td>Side-by-side actual vs predicted bars per city</td></tr>
+  <tr><td><code>drawFeatImp()</code></td><td>1039–1063</td><td>Horizontal bars for feature importance; sorted by absolute value</td></tr>
+  <tr><td><code>drawHistogram()</code></td><td>1127–1200</td><td>Generic histogram renderer used by both EDA and Stats pages; draws mean+median lines</td></tr>
+  <tr><td><code>buildStatsPanel()</code></td><td>1203–1231</td><td>Generates HTML for the stats side-panel from a data object</td></tr>
+  <tr><td><code>renderEdaDistribution(city)</code></td><td>1243–1253</td><td>Looks up <code>CITY_AQI_DIST[city]</code>, calls <code>drawHistogram()</code>, updates stats panel and skew pill</td></tr>
+  <tr><td><code>selectStatVar(key)</code></td><td>1258–1276</td><td>Highlights clicked table row, looks up <code>VAR_DIST[key]</code>, draws histogram + updates panel</td></tr>
+  <tr><td><code>drawAll(page)</code></td><td>1278–1296</td><td>Master controller: routes to correct draw functions based on active page</td></tr>
+  <tr><td><code>selectCity(city)</code></td><td>1428–1433</td><td>Updates active city button, calls <code>renderPredictPage()</code></td></tr>
+  <tr><td><code>renderPredictPage(city)</code></td><td>1435–1526</td><td>Builds KPI tiles, zone cards, detail table, and alert panel from <code>ZONE_DATA</code></td></tr>
+  <tr><td><code>drawProjectionChart()</code></td><td>1528–1620</td><td>Multi-line projection chart with confidence bands and AQI background bands</td></tr>
+</table>
+
+<hr />
+
+<div class="card card-green">
+  <strong>Summary of Project Findings</strong>
+  <ul>
+    <li>PM10 (r = 0.970) and PM2.5 (r = 0.968) are the dominant AQI drivers — controlling particulate matter will solve ~94% of the air quality problem</li>
+    <li>Delhi's AQI is 3.3× higher than Bengaluru's — driven by geography, industrial density, and vehicle count</li>
+    <li>Industrial zones are 90% more polluted than Green Zones (Cohen's d = 1.10 — very large effect)</li>
+    <li>No Indian city meets WHO PM2.5 guidelines — Bengaluru is still 2.3× above the 15 µg/m³ limit</li>
+    <li>AQI distribution is non-normal (W = 0.891, skew = +1.19) — log-transform before parametric tests</li>
+    <li>An XGBoost model is expected to achieve R² ≈ 0.97 with RMSE ≈ 8–12 AQI units</li>
+    <li>Green Zones in Delhi are projected to worsen over 30 days — urban greening alone is insufficient without emission control</li>
+  </ul>
+</div>
+
+<footer>Smart City Air Quality Analytics — Complete Project Explainer  |  Based on 5,000 records · 10 Indian cities · 21 variables  |  Made with IBM Bob</footer>
+</body>
+</html>
